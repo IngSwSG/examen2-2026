@@ -10,12 +10,13 @@ jobs:
 
     env:
       APP_ENV: testing
-      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_DEBUG: true
       DB_CONNECTION: sqlite
       DB_DATABASE: database/database.sqlite
       CACHE_STORE: array
       SESSION_DRIVER: array
       QUEUE_CONNECTION: sync
+      MAIL_MAILER: log
 
     steps:
       - name: Descargar codigo
@@ -24,7 +25,7 @@ jobs:
       - name: Configurar PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           extensions: mbstring, dom, fileinfo, sqlite, pdo_sqlite
           coverage: none
 
